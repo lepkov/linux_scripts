@@ -118,8 +118,8 @@ A collection of lightweight Linux shell scripts and utilities for system adminis
   ./deploy_os_update_cron.sh --address 172.26.249.148 --user kali \
       --host-label "kali (172.26.249.148)" --telegram-env ~/.telegram.env
   ```
-- **Schedule:** `--cron-spec "0 5 * * 0"` (Sunday 05:00) with `--expected-tz +0500`. The script reads the host timezone with `date +%z`, refuses to write when it does not match, and never passes `--release-upgrade`: Kali keeps the default weekly set (no rolling dist-upgrade).
-- **Kali specifics:** the VM may be powered off on Sunday 05:00 — the job then simply does not run. There is deliberately no boot-time or catch-up trigger.
+- **Schedule:** `--cron-spec "0 6 * * 0"` (Sunday 06:00, staggered 30 min after `oracle-arm64` at 05:30 and 60 min after `home-server` at 05:00) with `--expected-tz +0500`. The script reads the host timezone with `date +%z`, refuses to write when it does not match, and never passes `--release-upgrade`: Kali keeps the default weekly set (no rolling dist-upgrade).
+- **Kali specifics:** the VM may be powered off on Sunday 06:00 — the job then simply does not run. There is deliberately no boot-time or catch-up trigger.
 - **Host-only software policy:** software that exists on only one host and needs updates is updated by that host's custom updates script (`--custom-updates`), not by `ubuntu_os_update.sh`. The shared script stays generic; the wrapper runs the custom script after it and aggregates both exit codes into the single Telegram message. The Home Server uses this for its 1Panel self-update; OCI and Kali have no host-only software and pass no custom script.
 
 ### fedora_os_update.sh

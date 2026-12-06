@@ -28,7 +28,7 @@ class DeployScriptTest(unittest.TestCase):
         self.assertIn('--address is required', result.stderr)
 
     def test_declares_the_owner_schedule_and_the_kali_rule(self):
-        self.assertIn('CRON_SPEC="0 5 * * 0"', self.text)
+        self.assertIn('CRON_SPEC="0 6 * * 0"', self.text)
         self.assertIn('EXPECTED_TZ="+0500"', self.text)
         self.assertIn('--release-upgrade', self.text)
         self.assertIn('Kali must not run the rolling dist-upgrade', self.text)

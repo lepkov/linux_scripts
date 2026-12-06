@@ -13,10 +13,11 @@
 #
 #   ./deploy_os_update_cron.sh ... --legacy-job /etc/cron.weekly/old-update
 #
-# The schedule is Sunday 05:00 owner time (UTC+5): the script reads the host
-# timezone with `date +%z`, refuses to write when it does not match
-# --expected-tz and only then installs --cron-spec. Kali keeps the default
-# weekly set: --release-upgrade is never passed.
+# The schedule defaults to Sunday 06:00 owner time (UTC+5, staggered 30 min
+# after oracle-arm64 at 05:30 and 60 min after home-server at 05:00): the
+# script reads the host timezone with `date +%z`, refuses to write when it
+# does not match --expected-tz and only then installs --cron-spec. Kali keeps
+# the default weekly set: --release-upgrade is never passed.
 #
 # Exit codes: 0 deployed (or already up to date), 1 a check failed, 64 bad usage.
 set -uo pipefail
@@ -29,7 +30,7 @@ SSH_KEY=""
 HOST_LABEL=""
 TELEGRAM_ENV=""
 EXPECTED_TZ="+0500"
-CRON_SPEC="0 5 * * 0"
+CRON_SPEC="0 6 * * 0"
 CRON_FILE=/etc/cron.d/ubuntu-os-update
 UPDATE_SCRIPT=/usr/local/sbin/ubuntu_os_update.sh
 WRAPPER=/usr/local/sbin/ubuntu_os_update_cron.sh
@@ -147,7 +148,7 @@ install_file "$WORK_DIR/ubuntu_os_update.env" "$ENV_FILE" 0600 && ((changed++))
 # --- cron entry ------------------------------------------------------------
 cat > "$WORK_DIR/ubuntu-os-update" <<EOF
 # Managed by linux_scripts/deploy_os_update_cron.sh — do not edit on the host.
-# Sunday 05:00 UTC+5 (owner time) == Sunday 05:00 $EXPECTED_TZ (this host).
+# Schedule: $CRON_SPEC ($EXPECTED_TZ) — default Sunday 06:00 UTC+5 (owner time).
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 MAILTO=""
