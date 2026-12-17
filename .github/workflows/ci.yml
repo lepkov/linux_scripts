@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: |
+          fail=0
+          while IFS= read -r -d '' file; do
+            bash -n "$file" || fail=1
+          done < <(git ls-files -z '*.sh')
+          exit $fail
+
+      # SC2337 is excluded: pipefail grep race in the legacy ubuntu_os_update.sh
+      # is a known, tracked pattern and out of scope for this gate.
+      - name: ShellCheck (warning and error)
+        run: shellcheck -S warning --exclude=SC2337 $(git ls-files '*.sh')
+
+      - name: Python contract tests
+        run: python3 -m unittest discover -s tests -v

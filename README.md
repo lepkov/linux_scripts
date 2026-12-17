@@ -5,7 +5,6 @@ A collection of lightweight Linux shell scripts and utilities for system adminis
 ## Table of Contents
 
 - [trigger_GH_Action.sh](#trigger_gh_actionsh)
-- [amzn_linux2_install_docker.sh](#amzn_linux2_install_dockersh)
 - [whois_bulk.sh](#whois_bulksh)
 - [rsync_backup.sh](#rsync_backupsh)
 - [DNS_SOA_SCAN.sh](#dns_soa_scansh)
@@ -25,13 +24,6 @@ A collection of lightweight Linux shell scripts and utilities for system adminis
 - **Usage:** Configure `TOKEN`, `BRANCH`, `ORG_OR_USERNAME`, `REPO`, and `FILENAME_OR_WORKFLOW_ID` inside the script, then execute:
   ```bash
   ./trigger_GH_Action.sh
-  ```
-
-### amzn_linux2_install_docker.sh
-- **Description:** Automates the installation and service startup of Docker CE and Docker Compose on AWS Amazon Linux 2 EC2 instances, adding `ec2-user` to the `docker` group and enabling the service on boot.
-- **Usage:**
-  ```bash
-  bash amzn_linux2_install_docker.sh
   ```
 
 ### whois_bulk.sh
